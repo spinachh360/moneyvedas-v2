@@ -14,6 +14,9 @@ viewed and judged before anything is rebuilt on the production site.
 - `rates.html` — small-savings rates, Oct–Dec 2026 quarter
 - `learn.html` — lessons hub
 - `lesson-mcx.html` — article template with the real Lesson 18 content, condensed
+- `credit-cards.html` — NerdWallet-style product comparison cards for Indian consumers (cashback / travel / beginner / online shopping), with affiliate-link slots
+- `loans.html` — personal / home / car / education loan explainers with indicative ranges
+- `emi.html` — working EMI calculator (₹5,00,000 @ 11% × 5 yrs = ₹10,871/month)
 
 ## Design system
 
