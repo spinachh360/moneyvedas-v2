@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Money, explained in plain words — MoneyVedas</title>
+<meta name="description" content="Calculators, government schemes and market basics for India's first-time investors. No jargon, no tips, no signups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1A1A1A; --muted:#4B5563; --green:#008254; --green-d:#006642;
+  --mint:#ACE7D4; --mint-soft:#EAF8F1; --soft:#F7F8F7; --border:#E2E6E3; --gold:#B54708;
+  --red:#B42318; --radius:10px;
+  --shadow:0 1px 2px rgba(0,0,0,.05);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+a{color:var(--green-d);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:10}
+.nav{display:flex;align-items:center;gap:28px;height:68px}
+.logo{font-weight:800;font-size:24px;color:var(--ink);letter-spacing:-.5px}
+.logo b{color:var(--green)}
+.logo span{color:var(--muted);font-weight:600;font-size:18px}
+.nav nav{display:flex;gap:22px;margin-left:8px}
+.nav nav a{color:var(--ink);font-weight:600;font-size:15px}
+.nav .sp{flex:1}
+.btn{display:inline-block;background:var(--green);color:#fff;font-weight:700;padding:11px 20px;border-radius:8px;border:0;cursor:pointer;font-size:15px}
+.btn:hover{background:var(--green-d);text-decoration:none}
+.btn.ghost{background:#fff;color:var(--green-d);border:1.5px solid var(--green)}
+.hero{background:linear-gradient(180deg,var(--mint-soft),#fff);padding:64px 0 40px}
+.hero h1{font-size:52px;line-height:1.08;letter-spacing:-1.5px;font-weight:800;max-width:720px}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p{font-size:19px;color:var(--muted);max-width:620px;margin-top:16px}
+.searchbar{display:flex;gap:10px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:8px;max-width:620px;margin-top:28px;box-shadow:var(--shadow)}
+.searchbar input{flex:1;border:0;outline:0;font:inherit;padding:0 16px;color:var(--ink);background:transparent}
+.trust{display:flex;gap:36px;flex-wrap:wrap;margin-top:36px}
+.trust div b{display:block;font-size:26px;letter-spacing:-.5px}
+.trust div span{color:var(--muted);font-size:14px}
+section{padding:52px 0}
+h2{font-size:32px;letter-spacing:-.8px;font-weight:800}
+.sub{color:var(--muted);margin-top:8px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.card h3{font-size:19px;margin:10px 0 6px}
+.card p{color:var(--muted);font-size:15px}
+.card .ic{width:46px;height:46px;border-radius:10px;background:var(--mint-soft);display:flex;align-items:center;justify-content:center}
+.card .go{font-weight:700;margin-top:14px;display:inline-block}
+table{width:100%;border-collapse:collapse;margin-top:24px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+th,td{padding:14px 18px;text-align:left;font-size:15px}
+th{background:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+tr+tr td{border-top:1px solid var(--border)}
+td.rate{font-weight:800;color:var(--green-d)}
+.band{background:var(--ink);color:#fff;border-radius:14px;padding:40px;margin:8px 0}
+.band h2{color:#fff}
+.band p{color:#C7D2CE;max-width:640px}
+.band .grid{margin-top:24px}
+.band .card{background:#16211B;border-color:#24352B;box-shadow:none}
+.band .card h3{color:#fff}
+.band .card p{color:#A9BDB2}
+.calc{background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:28px}
+@media(max-width:760px){.calc{grid-template-columns:1fr}.hero h1{font-size:38px}}
+.field{margin-bottom:22px}
+.field label{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:8px}
+.field label output{color:var(--green-d)}
+input[type=range]{width:100%;accent-color:var(--green)}
+.result{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.result .big{font-size:40px;font-weight:800;letter-spacing:-1px;color:var(--green-d)}
+.result dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin-top:14px;font-size:15px}
+.result dt{color:var(--muted)}
+.result dd{font-weight:700}
+.crumb{color:var(--muted);font-size:14px;padding:22px 0 0}
+article{max-width:760px}
+article h1{font-size:42px;letter-spacing:-1px;line-height:1.15;margin:10px 0 14px}
+article p{font-size:17.5px;color:#1D2939;margin:14px 0}
+article h3{font-size:22px;margin:28px 0 8px}
+.byline{color:var(--muted);font-size:14.5px}
+footer{border-top:1px solid var(--border);padding:40px 0 56px;margin-top:24px;color:var(--muted);font-size:14px}
+footer .cols{display:flex;gap:48px;flex-wrap:wrap;margin-bottom:24px}
+footer b{color:var(--ink)}
+.disc{border-top:1px solid var(--border);padding-top:18px;max-width:820px}
+.pill{display:inline-block;background:var(--mint);color:var(--green-d);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">money<b>vedas</b><span>.in</span></a>
+  <nav>
+    <a href="calculators.html">Calculators</a>
+    <a href="rates.html">Rates</a>
+    <a href="learn.html">Lessons</a>
+    <a href="index.html#why">Why us</a>
+  </nav>
+  <div class="sp"></div>
+  <a class="btn" href="calculators.html">Free calculators</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="pill">India's plain-words money guide</span>
+  <h1>Know Indian <em>markets, stocks, SIP, gold and tax</em> inside out.</h1>
+  <p>Nine research tracks on Indian markets — base rates first, stock ideas last. Plus free calculators and government-scheme rates, all in plain words.</p>
+  <form class="searchbar" action="calculators.html"><input placeholder="Try: how much will my PPF become?" aria-label="Search tools"><button class="btn" type="submit">Explore tools</button></form>
+  <div class="trust">
+    <div><b>18</b><span>plain-words lessons</span></div>
+    <div><b>5</b><span>free calculators</span></div>
+    <div><b>0</b><span>affiliate links, ever</span></div>
+    <div><b>100%</b><span>education only</span></div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Start with a topic</h2>
+  <p class="sub">NerdWallet organises money by topic. So do we — translated for India.</p>
+  <div class="grid">
+    <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#067647" stroke-width="2"><circle cx="12" cy="13" r="7"/><path d="M12 6V4M9 3h6"/></svg></div><h3>Save &amp; grow safely</h3><p>PPF, EPF, NPS, SSY and other government schemes — what they pay, who they're for, and how the maths works.</p><a class="go" href="rates.html">See scheme rates »</a></div>
+    <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#067647" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>Invest &amp; markets</h3><p>SIPs, index funds, exchanges and the words the news throws at you — MCX, Nifty, lot size — in plain words.</p><a class="go" href="learn.html">Read the lessons »</a></div>
+    <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#067647" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><h3>Tax &amp; salary</h3><p>Income tax, CTC vs in-hand salary, and what actually reaches your bank account every month.</p><a class="go" href="calculators.html">Open the tools »</a></div>
+    <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#067647" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg></div><h3>Market basics</h3><p>New here? Start with how India's markets work before you put a single rupee in.</p><a class="go" href="lesson-mcx.html">Start with MCX »</a></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Try the product</h2>
+  <p class="sub">Start with ₹10,000 a month. End with ₹10 lakh extra. Same starting amount, 10 years, 12% a year — one small change: raise it a little every year.</p>
+  <div class="calc">
+    <div>
+      <h3 style="font-size:24px">The step-up SIP, in numbers</h3>
+      <p style="color:var(--muted);margin-top:8px">These are the step-up SIP calculator's own numbers. The raise starts tiny — just ₹1,000 more a month in year 2 — and every extra ₹100 became ₹148. 45% more at the end, from the same ₹10,000 start.</p>
+      <p style="margin-top:18px"><a class="btn" href="sip.html">Check your number</a> <a class="btn ghost" href="ppf.html">PPF calculator</a></p>
+      <p style="color:var(--muted);font-size:13.5px;margin-top:16px">Illustration only — assumes the same fixed return every year, which never happens in practice. Not a forecast, promise, or recommendation.</p>
+    </div>
+    <div class="result">
+      <span style="color:var(--muted);font-size:14px;font-weight:700">STEP-UP SIP · +10% A YEAR</span>
+      <div class="big">₹33,74,326</div>
+      <dl><dt>Flat SIP</dt><dd>₹23,23,391</dd><dt>Invested (step-up)</dt><dd>₹19,12,491</dd><dt>Extra from stepping up</dt><dd>₹10,50,936</dd></dl>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Government scheme rates, this quarter</h2>
+  <p class="sub">Set by the Finance Ministry every three months. Unchanged for the 10th straight quarter.</p>
+  <table>
+    <tr><th>Scheme</th><th>Interest rate</th><th>Who it's for</th></tr>
+    <tr><td>Senior Citizens Savings (SCSS)</td><td class="rate">8.2%</td><td>Age 60+, up to ₹30 lakh</td></tr>
+    <tr><td>Sukanya Samriddhi (SSY)</td><td class="rate">8.2%</td><td>A daughter below age 10</td></tr>
+    <tr><td>National Savings Certificate (NSC)</td><td class="rate">7.7%</td><td>Anyone, 5-year lock-in</td></tr>
+    <tr><td>Public Provident Fund (PPF)</td><td class="rate">7.1%</td><td>Anyone, 15 years, tax-free</td></tr>
+  </table>
+  <p style="margin-top:14px"><a href="rates.html"><b>See all rates and what they mean »</b></a></p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Latest from the research library</h2>
+  <div class="grid">
+    <div class="card"><span class="pill">Research library · 16 min</span><h3>87.7% of F&amp;O traders lost money last year</h3><p>That's almost 9 out of every 10 people who traded futures and options. Don't be one of them.</p><a class="go" href="learn.html">Read »</a></div>
+    <div class="card"><span class="pill">Research library · 17 min</span><h3>Defence stocks ran 1,200% — then fell 38%</h3><p>Read this before you buy: the full story of the rise, the fall, and the one question that matters — the price.</p><a class="go" href="learn.html">Read »</a></div>
+    <div class="card"><span class="pill">Research library · 20 min</span><h3>About to buy a stock? Read this first</h3><p>One hour of checking that can save you lakhs — the pre-buy checklist, in plain words.</p><a class="go" href="learn.html">Read »</a></div>
+  </div>
+</div></section>
+
+<section id="why" style="padding-top:0"><div class="wrap">
+  <div class="band">
+    <h2>The NerdWallet model — minus the selling</h2>
+    <p>Big finance sites earn when you click their partners' products. Their "best" lists are advertisements. MoneyVedas is built the opposite way:</p>
+    <div class="grid">
+      <div class="card"><h3>No affiliate links</h3><p>We take no money from brokers, banks or fund houses. Nothing here is placed because someone paid.</p></div>
+      <div class="card"><h3>No advice, ever</h3><p>We explain how things work. What you do with your money stays your decision — that's the law and our line.</p></div>
+      <div class="card"><h3>Sources on the page</h3><p>Every rate and figure names where it came from and when. If we get something wrong, we correct it in public.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><b>Calculators</b><br><a href="ppf.html">PPF calculator</a><br><a href="sip.html">SIP calculator</a><br><a href="calculators.html">All calculators</a></div>
+    <div><b>Learn</b><br><a href="learn.html">All lessons</a><br><a href="lesson-mcx.html">What is MCX?</a><br><a href="rates.html">Small-savings rates</a></div>
+    <div><b>MoneyVedas</b><br>Honest money lessons, in plain words.<br>Built for India's first-time investors.</div>
+  </div>
+  <p class="disc">Do your own research. Everything here is education, not a recommendation. Verify every number before you act. MoneyVedas is not SEBI-registered and does not give investment advice, tips or recommendations. We carry no affiliate links and take no money from brokers or fund houses. Figures on this demo are checked against public sources; always confirm rates before you invest. <b>Design demo</b> — a preview of the NerdWallet-style direction, not the live site.</p>
+</div></footer>
+</body></html>
